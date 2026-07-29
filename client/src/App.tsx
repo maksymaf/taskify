@@ -4,6 +4,7 @@ import { useAuthStore } from './store/useAuthStore';
 import { ProtectedRoute, PublicOnlyRoute } from './components/ProtectedRoute';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
+import { Dashboard } from './pages/Dashboard';
 
 function App() {
   const fetchMe = useAuthStore((state) => state.fetchMe);
@@ -20,7 +21,7 @@ function App() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/" element={<div className="p-8 text-white">Дашборд (в розробці)</div>} />
+        <Route path="/" element={<Dashboard />} />
       </Route>
     </Routes>
   );
